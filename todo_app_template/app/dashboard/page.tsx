@@ -23,9 +23,18 @@ export default function DashboardPage() {
   const [error, setError] = useState<string | null>(null);
 
   async function fetchMe() {
+    try {
     const r = await fetch("/api/auth/me");
     const d = await r.json();
-    if (!d.user) router.replace("/");
+    console.log("Auth check result", d);
+      if(!d.user){
+        console.warn("Redirecting to login bcz user is null. Error:",d.error);
+        router.replace("/");
+      }
+    } catch (e) {
+      console.error("Auth check failed:", e);
+      router.replace("/");
+    }
   }
 
   async function loadTodos() {
